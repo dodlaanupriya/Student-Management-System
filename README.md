@@ -1,40 +1,44 @@
-Student Management System
+  Student Management System
 
-About the Project
+A simple and user-friendly Student Management System developed using Angular. This application helps manage student records with features to add, view, search, edit, and delete student details.
 
-A simple Student Management System developed using Angular to manage student records through a user-friendly interface.
+  Project Overview
 
+The Student Management System provides a dashboard to display the total number of registered students and a student management page to perform CRUD operations.
+                  
 Technologies Used
 
 Angular
 
 TypeScript
 
-HTML
+HTML5
 
-CSS
+CSS3
 
 Node.js
 
-Features
+Angular CLI
 
-Dashboard with total student count
+  Features
 
-Add new students
+Dashboard: Displays the total number of registered students.
 
-View student records
+Add Student: Register new students with their details.
 
-Search by name, email, and course
+View Students: Display student records in a table.
 
-Edit student details
+Search Student: Search by name, email, or course.
 
-Delete student records with confirmation
+Edit Student: Update existing student information.
 
-Form validation
+Delete Student: Remove student records with confirmation.
 
-Empty search results message
+Form Validation: Validates name, email, and age.
 
-Student Information
+Empty State: Displays a message when no matching students are found.
+
+ Student Details
 
 Each student record contains:
 
@@ -48,38 +52,39 @@ Course
 
 Age
 
-Project Structure
+   Installation and Setup
 
-
-How to Run the Project
-
-Clone the repository:
+1. Clone the repository
 
 git clone https://github.com/dodlaanupriya/Student-Management-System.git
 
-Open the project folder:
+2. Navigate to the project folder
 
 cd Student-Management-System
 
-Install dependencies:
+3. Install dependencies
 
 npm install
 
-Start the application:
+4. Run the application
 
 ng serve -o
 
-Open http://localhost:4200 in your browser.
+5. Open in browser
 
-Data Storage
+http://localhost:4200
 
-Student records are currently stored in an in-memory service. Data resets when the application is refreshed.
+  Data Storage
 
-Future Enhancements
+Currently, student records are stored in an in-memory Angular service. Data will reset when the browser is refreshed.
 
-Spring Boot backend integration
+  Future Enhancements
 
-Database connectivity
+Integrate Spring Boot backend.
 
-User authentication
+Connect to a database.
+
+Implement user authentication.
+
+Add permanent student data storage.
 
