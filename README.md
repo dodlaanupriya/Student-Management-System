@@ -1,8 +1,8 @@
-  Student Management System
+Student Management System
 
 A simple and user-friendly Student Management System developed using Angular. This application helps manage student records with features to add, view, search, edit, and delete student details.
 
-  Project Overview
+Project Overview
 
 The Student Management System provides a dashboard to display the total number of registered students and a student management page to perform CRUD operations.
                   
