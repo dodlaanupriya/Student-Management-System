@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
+
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  OnChanges,
+  SimpleChanges
+} from '@angular/core';
+
 import { FormsModule, NgForm } from '@angular/forms';
 import { Student } from '../../models/student';
 
@@ -12,7 +21,8 @@ export class StudentForm implements OnChanges {
 
   @Input() studentToEdit: Student | null = null;
 
-  @Output() studentSaved = new EventEmitter<Student | Omit<Student, 'id'>>();
+  @Output() studentSaved =
+    new EventEmitter<Student | Omit<Student, 'id'>>();
 
   fullName = '';
   email = '';
@@ -29,11 +39,13 @@ export class StudentForm implements OnChanges {
   }
 
   onSubmit(form: NgForm): void {
+
     if (form.invalid || this.age === null) {
       return;
     }
 
     if (this.studentToEdit) {
+
       this.studentSaved.emit({
         id: this.studentToEdit.id,
         fullName: this.fullName,
@@ -41,16 +53,28 @@ export class StudentForm implements OnChanges {
         course: this.course,
         age: this.age
       });
+
     } else {
+
       this.studentSaved.emit({
         fullName: this.fullName,
         email: this.email,
         course: this.course,
         age: this.age
       });
+
     }
 
+    this.resetForm(form);
+  }
+
+  resetForm(form: NgForm): void {
+    this.fullName = '';
+    this.email = '';
+    this.course = '';
+    this.age = null;
     this.studentToEdit = null;
+
     form.resetForm();
   }
 }

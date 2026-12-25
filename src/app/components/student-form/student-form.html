@@ -1,6 +1,7 @@
+
 <div class="form-container">
 
-  <h2>Add New Student</h2>
+  <h2>{{ studentToEdit ? 'Update Student' : 'Add New Student' }}</h2>
 
   <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)">
 
@@ -68,7 +69,9 @@
       }
     </div>
 
-    <button type="submit">Add Student</button>
+    <button type="submit">
+      {{ studentToEdit ? 'Update Student' : 'Add Student' }}
+    </button>
 
   </form>
 

@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Student } from '../../models/student';
@@ -22,32 +23,61 @@ export class StudentList {
     this.loadStudents();
   }
 
+  // Load all students from backend
   loadStudents(): void {
-    this.students = this.studentService.getAllStudents();
-    this.searchStudents();
+    this.studentService.getAllStudents().subscribe({
+      next: (data) => {
+        this.students = data;
+        this.searchStudents();
+      },
+      error: (error) => {
+        console.error('Error fetching students:', error);
+      }
+    });
   }
 
+  // Add or update student
   saveStudent(student: Student | Omit<Student, 'id'>): void {
-    if ('id' in student) {
-      this.studentService.updateStudent(student);
-    } else {
-      this.studentService.addStudent(student);
-    }
 
-    this.selectedStudent = null;
-    this.loadStudents();
+    if ('id' in student) {
+
+      this.studentService.updateStudent(student).subscribe({
+        next: () => {
+          this.selectedStudent = null;
+          this.loadStudents();
+        },
+        error: (error) => {
+          console.error('Error updating student:', error);
+        }
+      });
+
+    } else {
+
+      this.studentService.addStudent(student).subscribe({
+        next: () => {
+          this.selectedStudent = null;
+          this.loadStudents();
+        },
+        error: (error) => {
+          console.error('Error adding student:', error);
+        }
+      });
+
+    }
   }
 
+  // Edit student
   editStudent(student: Student): void {
     this.selectedStudent = { ...student };
   }
 
+  // Search students
   searchStudents(): void {
-    if (this.searchTerm.trim() === '') {
+    const term = this.searchTerm.toLowerCase().trim();
+
+    if (term === '') {
       this.filteredStudents = [...this.students];
     } else {
-      const term = this.searchTerm.toLowerCase().trim();
-
       this.filteredStudents = this.students.filter(student =>
         student.fullName.toLowerCase().includes(term) ||
         student.email.toLowerCase().includes(term) ||
@@ -56,14 +86,23 @@ export class StudentList {
     }
   }
 
+  // Delete student
   deleteStudent(id: number): void {
+
     const confirmDelete = window.confirm(
       'Are you sure you want to delete this student?'
     );
 
     if (confirmDelete) {
-      this.studentService.deleteStudent(id);
-      this.loadStudents();
+      this.studentService.deleteStudent(id).subscribe({
+        next: () => {
+          this.loadStudents();
+        },
+        error: (error) => {
+          console.error('Error deleting student:', error);
+        }
+      });
     }
   }
 }
+

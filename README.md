@@ -1,90 +1,102 @@
-Student Management System
+# Student Management System
 
-A simple and user-friendly Student Management System developed using Angular. This application helps manage student records with features to add, view, search, edit, and delete student details.
+A simple and user-friendly Student Management System developed using Angular and Spring Boot. This application helps manage student records with features to add, view, search, edit, and delete student details.
 
-Project Overview
+## Project Overview
 
 The Student Management System provides a dashboard to display the total number of registered students and a student management page to perform CRUD operations.
-                  
-Technologies Used
 
-Angular
+The Angular frontend communicates with a Spring Boot REST API, which stores student records in a PostgreSQL database.
 
-TypeScript
+## Technologies Used
 
-HTML5
+**Frontend**
+- Angular
+- TypeScript
+- HTML5
+- CSS3
+- Node.js
+- Angular CLI
 
-CSS3
+**Backend**
+- Java
+- Spring Boot
+- Spring Data JPA
+- Maven
+- PostgreSQL
 
-Node.js
+## Features
 
-Angular CLI
+- **Dashboard:** Displays the total number of registered students.
+- **Add Student:** Register new students with their details.
+- **View Students:** Display student records in a table.
+- **Search Student:** Search by name, email, or course.
+- **Edit Student:** Update existing student information.
+- **Delete Student:** Remove student records with confirmation.
+- **Form Validation:** Validates student details, including email and age.
+- **Database Storage:** Stores student records in PostgreSQL.
 
-  Features
-
-Dashboard: Displays the total number of registered students.
-
-Add Student: Register new students with their details.
-
-View Students: Display student records in a table.
-
-Search Student: Search by name, email, or course.
-
-Edit Student: Update existing student information.
-
-Delete Student: Remove student records with confirmation.
-
-Form Validation: Validates name, email, and age.
-
-Empty State: Displays a message when no matching students are found.
-
- Student Details
+## Student Details
 
 Each student record contains:
+- Student ID
+- Full Name
+- Email
+- Course
+- Age
 
-Student ID
+## Installation and Setup
 
-Full Name
+### Frontend
 
-Email
+1. Clone the repository:
 
-Course
+   ```bash
+   git clone https://github.com/dodlaanupriya/Student-Management-System.git
+   ```
 
-Age
+2. Navigate to the project folder:
 
-   Installation and Setup
+   ```bash
+   cd Student-Management-System
+   ```
 
-1. Clone the repository
+3. Install dependencies:
 
-git clone https://github.com/dodlaanupriya/Student-Management-System.git
+   ```bash
+   npm install
+   ```
 
-2. Navigate to the project folder
+4. Run the Angular application:
 
-cd Student-Management-System
+   ```bash
+   ng serve -o
+   ```
 
-3. Install dependencies
+5. Open `http://localhost:4200` in your browser.
 
-npm install
+### Backend
 
-4. Run the application
+The backend is available in a separate repository:
 
-ng serve -o
+[Student Management API](https://github.com/dodlaanupriya/student-management-api)
 
-5. Open in browser
+Configure the PostgreSQL database and the `DB_PASSWORD` environment variable before starting the Spring Boot application.
 
-http://localhost:4200
+The backend runs on `http://localhost:8081`.
 
-  Data Storage
+## API Endpoints
 
-Currently, student records are stored in an in-memory Angular service. Data will reset when the browser is refreshed.
+| Method | Endpoint | Operation |
+|---|---|---|
+| POST | `/api/students` | Add student |
+| GET | `/api/students` | Get all students |
+| GET | `/api/students/{id}` | Get student by ID |
+| PUT | `/api/students/{id}` | Update student |
+| DELETE | `/api/students/{id}` | Delete student |
 
-  Future Enhancements
+## Future Enhancements
 
-Integrate Spring Boot backend.
-
-Connect to a database.
-
-Implement user authentication.
-
-Add permanent student data storage.
-
+- Implement user authentication.
+- Add more student management features.
+- Improve dashboard analytics.
