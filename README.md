@@ -1,59 +1,85 @@
-# StudentManagementUi
+Student Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+About the Project
 
-## Development server
+A simple Student Management System developed using Angular to manage student records through a user-friendly interface.
 
-To start a local development server, run:
+Technologies Used
 
-```bash
-ng serve
-```
+Angular
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+TypeScript
 
-## Code scaffolding
+HTML
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+CSS
 
-```bash
-ng generate component component-name
-```
+Node.js
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Features
 
-```bash
-ng generate --help
-```
+Dashboard with total student count
 
-## Building
+Add new students
 
-To build the project run:
+View student records
 
-```bash
-ng build
-```
+Search by name, email, and course
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Edit student details
 
-## Running unit tests
+Delete student records with confirmation
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Form validation
 
-```bash
-ng test
-```
+Empty search results message
 
-## Running end-to-end tests
+Student Information
 
-For end-to-end (e2e) testing, run:
+Each student record contains:
 
-```bash
-ng e2e
-```
+Student ID
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Full Name
 
-## Additional Resources
+Email
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Course
+
+Age
+
+Project Structure
+
+
+How to Run the Project
+
+Clone the repository:
+
+git clone https://github.com/dodlaanupriya/Student-Management-System.git
+
+Open the project folder:
+
+cd Student-Management-System
+
+Install dependencies:
+
+npm install
+
+Start the application:
+
+ng serve -o
+
+Open http://localhost:4200 in your browser.
+
+Data Storage
+
+Student records are currently stored in an in-memory service. Data resets when the application is refreshed.
+
+Future Enhancements
+
+Spring Boot backend integration
+
+Database connectivity
+
+User authentication
+
