@@ -1,0 +1,68 @@
+<div class="page-container">
+
+  <h1>Student Management</h1>
+
+  <app-student-form
+    [studentToEdit]="selectedStudent"
+    (studentSaved)="saveStudent($event)">
+  </app-student-form>
+
+  <div class="list-container">
+
+    <h2>Registered Students</h2>
+
+    <input
+      type="text"
+      placeholder="Search by name, email or course..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="searchStudents()">
+
+    @if (filteredStudents.length > 0) {
+      <div class="table-wrapper">
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Age</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (student of filteredStudents; track student.id) {
+              <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.fullName }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.course }}</td>
+                <td>{{ student.age }}</td>
+                <td>
+                  <button
+                    class="edit-btn"
+                    (click)="editStudent(student)">
+                    Edit
+                  </button>
+
+                  <button
+                    class="delete-btn"
+                    (click)="deleteStudent(student.id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      </div>
+    } @else {
+      <p class="empty-message">No students found.</p>
+    }
+
+  </div>
+
+</div>
